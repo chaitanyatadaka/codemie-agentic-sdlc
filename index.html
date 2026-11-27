@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>Daylight — A little more focused</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Daylight home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 5v4M16 23v4M5 16h4M23 16h4M8.2 8.2l2.9 2.9m9.8 9.8 2.9 2.9m0-15.6-2.9 2.9m-9.8 9.8-2.9 2.9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="16" cy="16" r="6" fill="currentColor" />
+            </svg>
+          </span>
+          <span>daylight</span>
+        </a>
+        <span class="topbar-note"><span class="online-dot"></span> Your day, in good hands</span>
+      </header>
+
+      <section class="welcome" aria-labelledby="welcome-title">
+        <p class="eyebrow" id="today-label"></p>
+        <h1 id="welcome-title">Make room for <span>what matters.</span></h1>
+        <p class="welcome-copy">A clear mind starts with a clear list. What would you like to get done?</p>
+      </section>
+
+      <section class="todo-card" aria-label="To-do list">
+        <form class="task-form" id="task-form">
+          <label class="sr-only" for="task-input">Add a task</label>
+          <span class="input-sparkle" aria-hidden="true">✦</span>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            maxlength="120"
+            placeholder="Add a task to your list..."
+            autocomplete="off"
+            required
+          />
+          <button class="add-button" type="submit">
+            <span>Add task</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="list-toolbar">
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All <span id="all-count">0</span></button>
+            <button class="filter-button" type="button" data-filter="active" aria-pressed="false">To do</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <button class="clear-button" id="clear-completed" type="button" hidden>Clear completed</button>
+        </div>
+
+        <ul class="task-list" id="task-list" aria-live="polite"></ul>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-illustration" aria-hidden="true">
+            <span class="empty-sun"></span>
+            <span class="empty-hill empty-hill-back"></span>
+            <span class="empty-hill empty-hill-front"></span>
+            <span class="empty-flower">✳</span>
+          </div>
+          <h2 id="empty-title">A fresh start.</h2>
+          <p id="empty-copy">Add your first task and make today yours.</p>
+        </div>
+
+        <footer class="list-footer">
+          <span id="remaining-count">Nothing on the list just yet</span>
+          <span class="footer-note"><span aria-hidden="true">✦</span> One thing at a time</span>
+        </footer>
+      </section>
+
+      <p class="page-note">Small steps still move you forward <span aria-hidden="true">♥</span></p>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
