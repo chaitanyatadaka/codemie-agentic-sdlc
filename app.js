@@ -77,8 +77,9 @@ function startEdit(taskId) {
   editingTaskId = taskId;
   editingDraftText = task.text;
   render();
-  // P-A11Y-002: Focus the edit input after render
-  const editInput = document.querySelector(".edit-input");
+  // P-A11Y-002: Focus the edit input scoped to this task's row
+  const row = taskList.querySelector(`[data-task-id="${CSS.escape(taskId)}"]`);
+  const editInput = row ? row.querySelector(".edit-input") : null;
   if (editInput) editInput.focus();
 }
 
@@ -138,6 +139,7 @@ function render() {
   filteredTasks.forEach((task) => {
     const row = document.createElement("li");
     row.className = "task-row" + (task.completed ? " is-completed" : "");
+    row.dataset.taskId = task.id;
 
     const main = document.createElement("div");
     main.className = "task-main";
