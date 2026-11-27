@@ -62,6 +62,10 @@ function visibleTasks() {
   return tasks;
 }
 
+function labelText(text) {
+  return text.length > 40 ? text.slice(0, 40) + "…" : text;
+}
+
 // P-VAL-001: Centralized edit validation — trim, non-empty, max 120 chars
 function normalizeTaskText(raw) {
   const value = raw.trim();
@@ -96,7 +100,8 @@ function saveEdit() {
       showToast("Task must be 120 characters or fewer.");
     }
     // Keep edit mode active and return focus to input
-    const editInput = document.querySelector(".edit-input");
+    const activeRow = taskList.querySelector(`[data-task-id="${CSS.escape(editingTaskId)}"]`);
+    const editInput = activeRow ? activeRow.querySelector(".edit-input") : null;
     if (editInput) editInput.focus();
     return;
   }
@@ -147,7 +152,7 @@ function render() {
     const checkButton = document.createElement("button");
     checkButton.className = "check-button";
     checkButton.type = "button";
-    checkButton.setAttribute("aria-label", task.completed ? "Mark " + task.text + " as to do" : "Complete " + task.text);
+    checkButton.setAttribute("aria-label", task.completed ? "Mark " + labelText(task.text) + " as to do" : "Complete " + labelText(task.text));
     checkButton.setAttribute("aria-pressed", String(task.completed));
     checkButton.innerHTML = CHECK_ICON;
     checkButton.addEventListener("click", () => toggleTask(task.id));
@@ -163,7 +168,7 @@ function render() {
       editInput.className = "edit-input";
       editInput.value = editingDraftText;
       editInput.maxLength = 120;
-      editInput.setAttribute("aria-label", "Edit task: " + task.text);
+      editInput.setAttribute("aria-label", "Edit task: " + labelText(task.text));
 
       // P-UI-003: Handle input changes (keep draft in sync)
       editInput.addEventListener("input", (e) => {
@@ -186,7 +191,7 @@ function render() {
       saveButton.className = "save-button";
       saveButton.type = "button";
       saveButton.textContent = "Save";
-      saveButton.setAttribute("aria-label", "Save changes to task: " + task.text);
+      saveButton.setAttribute("aria-label", "Save changes to task: " + labelText(task.text));
       saveButton.addEventListener("click", () => saveEdit());
 
       // P-UI-004: Cancel button
@@ -194,7 +199,7 @@ function render() {
       cancelButton.className = "cancel-edit-button";
       cancelButton.type = "button";
       cancelButton.textContent = "Cancel";
-      cancelButton.setAttribute("aria-label", "Cancel editing task: " + task.text);
+      cancelButton.setAttribute("aria-label", "Cancel editing task: " + labelText(task.text));
       cancelButton.addEventListener("click", () => cancelEdit());
 
       main.append(checkButton, editInput);
@@ -210,14 +215,14 @@ function render() {
       editButton.className = "edit-button";
       editButton.type = "button";
       // P-A11Y-001: aria-label includes task context
-      editButton.setAttribute("aria-label", "Edit " + task.text);
+      editButton.setAttribute("aria-label", "Edit " + labelText(task.text));
       editButton.innerHTML = EDIT_ICON;
       editButton.addEventListener("click", () => startEdit(task.id));
 
       const deleteButton = document.createElement("button");
       deleteButton.className = "delete-button";
       deleteButton.type = "button";
-      deleteButton.setAttribute("aria-label", "Delete " + task.text);
+      deleteButton.setAttribute("aria-label", "Delete " + labelText(task.text));
       deleteButton.innerHTML = DELETE_ICON;
       deleteButton.addEventListener("click", () => deleteTask(task.id));
 

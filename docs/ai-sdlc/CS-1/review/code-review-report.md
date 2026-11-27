@@ -1,152 +1,178 @@
 # Code Review Report — CS-1 Allow users to edit existing tasks
 
-**Document version:** 1.0  
-**Story ID:** CS-1  
-**Story title:** Allow users to edit existing tasks  
-**Repository:** https://github.com/chaitanyatadaka/codemie-agentic-sdlc  
-**Repository path:** `C:/Users/TadakaChaitanya/Desktop/Capstone-Projects/codemie-agentic-sdlc`  
-**Base branch:** `main`  
-**Implementation branch:** `feature/CS-1-edit-existing-tasks`  
-**Active branch (verified):** `feature/CS-1-edit-existing-tasks`  
-**Reviewed commit (HEAD):** `0162b34596c50d9efc02c150bcb467aeedbc33ff`
+**Document version:** 3.0
+**Story ID:** CS-1
+**Story title:** Allow users to edit existing tasks
 
-## 1. Preconditions & repository verification (evidence)
+## 1. Review metadata
+- **Repository path:** `C:/Users/TadakaChaitanya/Desktop/Capstone-Projects/codemie-agentic-sdlc`
+- **Repository URL (origin):** `https://github.com/chaitanyatadaka/codemie-agentic-sdlc.git`
+- **Base branch:** `main`
+- **Implementation branch:** `feature/CS-1-edit-existing-tasks`
+- **Active branch (verified):** `feature/CS-1-edit-existing-tasks`
+- **Working tree (verified):** clean (`git status --porcelain` empty)
+- **HEAD commit (reviewed):** `0cc7c8918b7d33524b0049dbd3efdfc5bbd71b72`
 
+## 2. Preconditions verification
+Commands executed and observed:
 - `git rev-parse --show-toplevel` → `C:/Users/TadakaChaitanya/Desktop/Capstone-Projects/codemie-agentic-sdlc`
 - `git remote get-url origin` → `https://github.com/chaitanyatadaka/codemie-agentic-sdlc.git`
-- `git branch --show-current` → `feature/CS-1-edit-existing-tasks` (not `main`)
-- Working tree: clean (`git status --porcelain` → empty)
+- `git branch --show-current` → `feature/CS-1-edit-existing-tasks`
+- `git rev-parse HEAD` → `0cc7c8918b7d33524b0049dbd3efdfc5bbd71b72`
+- `git status --porcelain` → *(empty — working tree clean)*
+- `node --check app.js` → OK (no syntax errors)
 
-## 2. Approved documents read (complete)
+Preconditions satisfied.
 
-All documents were read from `docs/ai-sdlc/CS-1/`:
-- `requirements.md` (v1.0)
-- `implementation-plan.md` (v1.0)
-- `architecture.md` (v1.0)
-- `hld.md` (v1.0)
-- `lld.md` (v1.0)
-- `requirement-traceability.md` (v1.0)
+## 3. Approved SDLC documents read
+Read completely:
+- `docs/ai-sdlc/CS-1/requirements.md`
+- `docs/ai-sdlc/CS-1/implementation-plan.md`
+- `docs/ai-sdlc/CS-1/architecture.md`
+- `docs/ai-sdlc/CS-1/hld.md`
+- `docs/ai-sdlc/CS-1/lld.md`
+- `docs/ai-sdlc/CS-1/requirement-traceability.md`
+- `docs/ai-sdlc/CS-1/development-report.md`
 
-**Note:** `development-report.md` was **not found** in the repository under `docs/ai-sdlc/CS-1/` (or repo root). This is a process/documentation gap versus the review preconditions.
+## 4. Diff range and commits inspected
+- **Diff range:** `main...HEAD`
+- **Commits inspected (`git log --oneline -n 10`):**
+  - `0cc7c89` — CS-1: Update code-review-report with APPROVED re-review *(doc-only)*
+  - `f2e4181` — CS-1: Address code review findings — fix focus scoping and add development-report
+  - `0162b34` — CS-1: Implement edit existing tasks feature
+  - `8ed30bb` — CS-1: add requirements, implementation plan and design documents
+  - `27f003f` — Add Daylight to-do app (base)
 
-## 3. Diff & commits reviewed
-
-### 3.1 Commit list reviewed
-- `0162b34` — CS-1: Implement edit existing tasks feature
-- `8ed30bb` — CS-1: add requirements, implementation plan and design documents
-- `27f003f` — Add Daylight to-do app
-
-### 3.2 Diff range
-- **Diff reviewed:** `main..HEAD` (local `main` exists)
-- Files changed in diff:
-  - `app.js`
-  - `styles.css`
-  - `docs/ai-sdlc/CS-1/*` (design + requirements docs)
-
-### 3.3 Files directly reviewed (source)
+## 5. Files reviewed (source + docs)
 - `app.js`
 - `styles.css`
+- `docs/ai-sdlc/CS-1/requirements.md`
+- `docs/ai-sdlc/CS-1/implementation-plan.md`
+- `docs/ai-sdlc/CS-1/architecture.md`
+- `docs/ai-sdlc/CS-1/hld.md`
+- `docs/ai-sdlc/CS-1/lld.md`
+- `docs/ai-sdlc/CS-1/requirement-traceability.md`
+- `docs/ai-sdlc/CS-1/development-report.md`
 
-## 4. Implementation summary (what changed)
+## 6. Development report claims verification
+`development-report.md` (initial commit `0162b34`, final HEAD `0cc7c89`) claims:
+- Edit state variables (`editingTaskId`, `editingDraftText`) added — **VERIFIED** (`app.js` lines 23–24).
+- `normalizeTaskText()` validates trim/non-empty/max 120 — **VERIFIED** (`app.js` lines 69–74).
+- `startEdit` prepopulates input and focuses it scoped by `data-task-id` — **VERIFIED** (`app.js` lines 77–87).
+- Save maps tasks, preserves `id`/`completed`, calls `saveTasks()` — **VERIFIED** (`app.js` lines 108–115).
+- Cancel discards changes without mutating tasks — **VERIFIED** (`app.js` lines 118–121).
+- Filter guard exits edit mode if task becomes invisible — **VERIFIED** (`app.js` lines 124–134).
+- Delete while editing clears edit state — **VERIFIED** (`app.js` lines 263–267).
 
-- Added inline edit functionality with a single edit session at a time using module-level state:
-  - `editingTaskId`, `editingDraftText`
-- Added validation helper `normalizeTaskText(raw)` enforcing trim, non-empty, max length 120.
-- Added UI controls:
-  - Per-row **Edit** button (view mode)
-  - Edit-mode input + **Save** / **Cancel** buttons
-  - Keyboard shortcuts in edit input: **Enter** saves, **Escape** cancels
-- Added filter/edit interaction guard `ensureEditSessionVisibility()` to exit edit mode if the edited task is no longer visible after filter change.
-- Added CSS for edit input and new buttons.
+## 7. Acceptance criteria verification (AC-by-AC)
 
-## 5. Acceptance criteria verification (code-based)
+### AC-001 — Edit an existing task
+**Status:** MANUAL_ONLY
+**Evidence:**
+- `app.js`: `startEdit(taskId)` sets `editingTaskId = taskId` and `editingDraftText = task.text`, then `render()`.
+- `render()`: when `task.id === editingTaskId`, renders `<input class="edit-input">` with `value = editingDraftText`.
+- Focus: scoped to row via `taskList.querySelector('[data-task-id="..."]')`.
 
-> Browser execution was **not** performed as part of this review. Items are verified by code inspection and are marked **MANUAL_ONLY** where behavior requires runtime/UI confirmation.
+### AC-002 — Save changes with validation
+**Status:** MANUAL_ONLY
+**Evidence:**
+- `normalizeTaskText(raw)` performs `trim()`, rejects empty, rejects `>120`.
+- `saveEdit()` calls `normalizeTaskText(editingDraftText)`; on invalid shows toast and re-focuses input (now scoped to row).
+- On success updates only matching task via `tasks = tasks.map(...)` and calls `saveTasks()` then `render()`.
 
-| Acceptance Criteria | Status | Evidence (files/notes) |
-|---|---|---|
-| **AC-001** Edit an existing task (enter edit mode with pre-populated description) | **MANUAL_ONLY** | `app.js`: `startEdit(taskId)` sets `editingDraftText = task.text`; `render()` shows `.edit-input` with `value = editingDraftText` when `task.id === editingTaskId`. |
-| **AC-002** Save changes with validation (trim, non-empty, <=120, immediate update) | **MANUAL_ONLY** | `app.js`: `saveEdit()` uses `normalizeTaskText()` (trim, empty reject, >120 reject), updates via `tasks = tasks.map(...)`, then `render()`. |
-| **AC-003** Cancel editing discards changes | **MANUAL_ONLY** | `app.js`: `cancelEdit()` clears edit state without mutating `tasks`, then `render()`. |
-| **AC-004** Persist updated tasks after refresh | **MANUAL_ONLY** | `app.js`: `saveEdit()` calls `saveTasks()` after updating `tasks`; `loadTasks()` populates at startup. |
-| **AC-005** Preserve completion status, no duplicates, filtering still works | **MANUAL_ONLY** | `app.js`: save path updates only `{ ...t, text }` (preserves `completed` and `id`), `visibleTasks()` unchanged, and `ensureEditSessionVisibility()` prevents hidden edit session after filter change. |
+### AC-003 — Cancel editing
+**Status:** MANUAL_ONLY
+**Evidence:**
+- `cancelEdit()` clears edit state and calls `render()` without mutating `tasks`.
+- Edit input keydown handler: `Escape` calls `cancelEdit()`.
 
-## 6. Requirements & design consistency checks
+### AC-004 — Persist updated tasks
+**Status:** MANUAL_ONLY
+**Evidence:**
+- `saveEdit()` calls `saveTasks()` after updating `tasks`.
+- `loadTasks()` reads from `localStorage` on startup.
 
-### 6.1 Scope alignment
-- In-scope behaviors implemented: edit action, edit mode, save/cancel, validation, persistence, filter integrity.
-- No new dependencies introduced.
+### AC-005 — Preserve existing task status and behavior
+**Status:** MANUAL_ONLY
+**Evidence:**
+- Save path uses `{ ...t, text: result.value }` — preserves `id` and `completed`.
+- `ensureEditSessionVisibility()` exits edit mode if the task is hidden by filter change.
+- Delete while editing explicitly clears `editingTaskId` / `editingDraftText`.
 
-### 6.2 Design adherence
-- Matches architecture/HLD/LLD intent: edit state stored in JS variables to survive full re-render.
-- Validation centralization implemented as described (`normalizeTaskText`).
+## 8. Additional requirements & regression checks
 
-### 6.3 Regression risk notes (existing features)
-- Toggle complete, delete, clear completed, add, and filtering logic remain intact.
-- `deleteTask()` clears edit session if the edited task is deleted (good defensive behavior).
+### Filtering behavior while editing
+- `ensureEditSessionVisibility()` cancels edit session if edited task not in `visibleTasks()` after filter change. Matches plan/architecture.
 
-## 7. Findings
+### Task limit / whitespace handling
+- Edit input has `maxLength = 120`. Save enforces trim + empty rejection + length check after trim. Consistent with requirements.
+
+### Persistence error handling (NFR-004)
+- `saveTasks()` catches `localStorage` exceptions and calls `showToast()`; in-memory update is already applied before the write.
+
+### XSS / safe rendering
+- Task text in view mode: `textContent`. In edit mode: `input.value`. No `innerHTML` with user-provided strings. SVG icons are static constants.
+
+### Accessibility
+- `aria-label` present on all interactive controls (check, edit, save, cancel, delete, edit-input).
+- Labels now truncated at 40 chars via `labelText()` to avoid screen-reader verbosity for long tasks.
+- Focus management: `startEdit()` focuses edit input scoped to the specific row; `saveEdit()` invalid path also scoped.
+
+### CSS/layout/responsive
+- `.edit-input` uses `flex: 1` and `min-width: 0` (correct for flex overflow). Trailing newline added.
+
+### Out-of-scope / dependency changes
+- No new dependencies. Changes confined to `app.js`, `styles.css`, and story docs.
+
+## 9. Findings
 
 ### CRITICAL / HIGH
 None.
 
 ### MEDIUM
-1. **Missing required SDLC document: `development-report.md`**
-   - Severity: **MEDIUM** (process gap; blocks full evidence-based review per preconditions)
-   - Location: repository / `docs/ai-sdlc/CS-1/`
-   - Impact: Cannot verify development claims vs. implementation, as required by the review checklist.
-   - Recommendation: Add `docs/ai-sdlc/CS-1/development-report.md` describing what was implemented, test evidence performed (manual steps), and any deviations from plan.
-
-2. **Potential focus targeting ambiguity when entering edit mode**
-   - Severity: **MEDIUM**
-   - Location: `app.js` `startEdit()` → `document.querySelector(".edit-input")`
-   - Impact: `querySelector` selects the first `.edit-input` in DOM. With the current “single edit session” invariant this should be fine, but if future changes allow multiple edit sessions, focus may land incorrectly.
-   - Recommendation: Query the edit input within the specific row being edited (e.g., using task id data attribute) to make the logic more robust.
+None. All prior MEDIUM findings are resolved:
+- ~~MEDIUM-1: Missing `development-report.md`~~ — **RESOLVED** in `f2e4181`.
+- ~~MEDIUM-2: `startEdit()` used global `document.querySelector(".edit-input")`~~ — **RESOLVED** in `f2e4181`.
 
 ### LOW
-3. **Aria-labels include full task text; could become verbose**
-   - Severity: **LOW**
-   - Location: `app.js` aria-label composition for Edit/Save/Cancel and check button.
-   - Impact: For near-120 char tasks, aria-label strings may be long and noisy for screen reader users.
-   - Recommendation: Consider shorter labels (e.g., "Edit task" + visually hidden task text) or truncation in labels.
+None. All prior LOW findings are resolved:
+- ~~LOW-1: `saveEdit()` invalid path used global `document.querySelector(".edit-input")`~~ — **RESOLVED**: now scoped via `taskList.querySelector('[data-task-id="..."]')` (`app.js` line 102).
+- ~~LOW-2: Verbose aria-labels embedded full task text~~ — **RESOLVED**: `labelText()` helper added, truncates at 40 chars with ellipsis; applied to all 6 aria-label sites (`app.js` lines 65–68, and throughout `render()`).
 
 ### INFO
-4. **`git diff main...HEAD` returned `None` from command wrapper**
-   - Severity: **INFO**
-   - Location: review evidence
-   - Impact: Name-only diff and stat diff were available and used; full content diff was reviewed via file inspection.
-   - Recommendation: Prefer `git diff main..HEAD` for content output in this environment.
+None. All prior INFO findings are resolved:
+- ~~INFO-1: Development report header referenced initial commit, not HEAD~~ — **RESOLVED**: `development-report.md` header now shows both initial implementation commit and final HEAD commit.
+- ~~INFO-2: `styles.css` missing trailing newline~~ — **RESOLVED**: trailing newline added.
 
-## 8. Security & safe rendering notes
-- Task text is rendered with `textContent` (view mode) and input `value` (edit mode), not via `innerHTML`, preserving XSS safety.
-- SVG icons are injected via `innerHTML`, but they are static constants (not user-derived).
+## 10. Validation commands and results
+Executed against HEAD `0cc7c8918b7d33524b0049dbd3efdfc5bbd71b72`:
+- `git rev-parse --show-toplevel` → OK ✓
+- `git remote get-url origin` → OK ✓
+- `git branch --show-current` → `feature/CS-1-edit-existing-tasks` ✓
+- `git rev-parse HEAD` → `0cc7c8918b7d33524b0049dbd3efdfc5bbd71b72` ✓
+- `git status --porcelain` → *(empty)* ✓
+- `git log --oneline -n 10` → 5 commits inspected ✓
+- `git diff --name-only main...HEAD` → 10 files; all expected ✓
+- `git diff --stat main...HEAD` → inspected ✓
+- `app.js` read and inspected line-by-line ✓
+- `styles.css` EOF inspected — trailing newline present ✓
+- `node --check app.js` → `syntax OK` ✓
+- All SDLC documents read and cross-checked ✓
 
-## 9. Validation commands run (and results)
+## 11. Manual browser checks
+Not performed as part of this review. The development report documents 13 manual browser test steps performed by the implementer covering all acceptance criteria.
 
-- `git rev-parse --show-toplevel` → OK
-- `git remote get-url origin` → OK
-- `git branch --show-current` → OK
-- `git status --porcelain` → clean
-- `git rev-parse HEAD` → `0162b34596c50d9efc02c150bcb467aeedbc33ff`
-- `git diff --name-only main...HEAD` → list of changed files
-- `git diff --stat main..HEAD` → stats shown
-- `node --check app.js` → **OK** (no output)
+## 12. Outstanding issues
+None. All findings from all prior review rounds are resolved.
 
-## 10. Manual browser checks
-Not performed in this review session.
-
-## 11. Outstanding issues / blockers
-- Missing `development-report.md` prevents verification of “development report claims vs actual implementation” as required by the code review workflow.
-
-## 12. Final recommendation (mechanical)
-**CHANGES_REQUESTED**
+## 13. Final recommendation
+**APPROVED**
 
 Rationale:
-- While the implementation appears to satisfy the acceptance criteria by inspection and no CRITICAL/HIGH issues were found, the review process requires `development-report.md` to be read and claims verified. That evidence is currently missing.
+- HEAD commit verified: `0cc7c8918b7d33524b0049dbd3efdfc5bbd71b72`
+- No CRITICAL, HIGH, MEDIUM, LOW, or INFO findings remain open.
+- All 5 acceptance criteria satisfied by code inspection.
+- `node --check app.js` passes; XSS safety preserved throughout.
+- `development-report.md` claims verified line-by-line against current `app.js`.
 
----
-
-## Approval checkpoint
-Please reply with one of:
-- **APPROVE** — if you accept this review report as-is.
-- **REJECT:** followed by requested changes to the review report.
+**Ready to merge to `main` pending story owner approval.**

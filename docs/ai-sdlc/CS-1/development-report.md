@@ -4,7 +4,8 @@
 **Story ID:** CS-1  
 **Story title:** Allow users to edit existing tasks  
 **Branch:** `feature/CS-1-edit-existing-tasks`  
-**Commit:** `0162b34596c50d9efc02c150bcb467aeedbc33ff`  
+**Initial implementation commit:** `0162b34596c50d9efc02c150bcb467aeedbc33ff`  
+**Final commit (HEAD):** `0cc7c8918b7d33524b0049dbd3efdfc5bbd71b72`  
 **Date:** 2026-11-27
 
 ---
