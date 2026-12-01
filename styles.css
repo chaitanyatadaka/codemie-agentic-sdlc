@@ -603,3 +603,82 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* P-CSS-001: Edit mode styles */
+.edit-input {
+  min-width: 0;
+  flex: 1;
+  padding: 4px 8px;
+  color: var(--ink);
+  background: var(--background);
+  border: 1.5px solid #b7acf8;
+  border-radius: 7px;
+  outline: 0;
+  font-size: 13px;
+  box-shadow: 0 0 0 3px rgba(118, 100, 232, 0.09);
+}
+
+.edit-input:focus {
+  border-color: var(--purple);
+}
+
+.edit-button {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  color: #a5a9b5;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.edit-button:hover {
+  color: var(--purple);
+  background: var(--lavender);
+}
+
+.edit-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  color: white;
+  background: var(--purple);
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.save-button:hover {
+  background: var(--purple-dark);
+}
+
+.cancel-edit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  color: #9398a7;
+  background: transparent;
+  border: 1px solid #d9dce6;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cancel-edit-button:hover {
+  color: var(--ink);
+  border-color: #b0b4c0;
+}
