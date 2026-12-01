@@ -2,104 +2,115 @@
 
 **Document version:** 1.0  
 **Story ID:** CS-1  
-**Product:** Daylight ToDo  
-**Date:** 2026-11-27  
+**Release date:** 2026-12-01  
 
 ## 1. Release summary
-This release documents readiness for **CS-1: Allow users to edit existing tasks**. The implementation adds an edit mode per task with Save/Cancel actions, validation (trim, non-empty, max 120), and persistence via the existing localStorage mechanism, while preserving existing task behaviors (toggle, delete, filter, clear completed).
+This release documents and packages the CS-1 change set for Daylight ToDo that enables users to edit existing tasks (enter edit mode, validate and save changes, cancel edits) while preserving existing task behavior.
 
-This workflow stage **does not deploy** to a hosting environment; it produces release documentation, publishes approved artifacts to the feature branch, and prepares a PR (but does not merge).
+This workflow stage **does not deploy** the application to any hosting environment. It validates release readiness, produces deployment documentation, and publishes approved SDLC artifacts to the feature branch.
 
 ## 2. Repository and branch
 - **Repository:** https://github.com/chaitanyatadaka/codemie-agentic-sdlc
-- **Origin remote (verified):** `https://github.com/chaitanyatadaka/codemie-agentic-sdlc.git`
-- **Local path (verified):** `C:/Users/TadakaChaitanya/Desktop/Capstone-Projects/codemie-agentic-sdlc`
+- **Local path:** `C:/Users/TadakaChaitanya/Desktop/Capstone-Projects/codemie-agentic-sdlc`
 - **Base branch:** `main`
 - **Feature branch:** `feature/CS-1-edit-existing-tasks`
 
+Repository identity evidence:
+- `git rev-parse --show-toplevel` => `C:/Users/TadakaChaitanya/Desktop/Capstone-Projects/codemie-agentic-sdlc`
+- `git remote get-url origin` => `https://github.com/chaitanyatadaka/codemie-agentic-sdlc.git`
+- `git branch --show-current` => `feature/CS-1-edit-existing-tasks`
+
 ## 3. Release commit
-- **Release (current) HEAD:** `6c93f9a985a8712b5db80a0d32ecec8b7617b5f7`
+- **Current local HEAD (pre-publication):** `6c93f9a985a8712b5db80a0d32ecec8b7617b5f7`
 
-### 3.1 Reviewed/tested implementation commit integrity
-The approved code review report records **reviewed commit:** `b8f234bd91160173f1cda471b7424d28940afb1c`.
-
-Verification performed:
-- `git diff --name-status b8f234bd..HEAD` shows only documentation changed:
-  - `M docs/ai-sdlc/CS-1/review/code-review-report.md`
-
-Result: **No implementation files (e.g., `app.js`, `styles.css`) changed since the reviewed commit.**
-
-Testing report also confirms no implementation/source changes since the reviewed commit.
+> Note: A new documentation-only commit will be created in this stage to publish the deployment report and testing artifacts (if not already committed).
 
 ## 4. Human approvals
-### 4.1 Human code review approval
-- **Status:** APPROVED (human checkpoint completed)
-- **Original technical code review recommendation:** **APPROVED**
+### 4.1 Code review
+- **Human approval status:** APPROVED
+- **Original technical recommendation:** APPROVED
+- **Original technical findings (preserved):**
+  - **LOW:** `docs/ai-sdlc/CS-1/development-report.md` has commit metadata mismatching actual branch HEAD/history (traceability/audit risk).
+  - **INFO:** Focus restoration after save/cancel is not deterministic due to full re-render; optional a11y/usability improvement.
 
-#### Preserved open code review findings (not represented as fixed)
-- **LOW:** `docs/ai-sdlc/CS-1/development-report.md` commit metadata mismatch (audit/traceability).
-- **INFO:** Focus restoration after save/cancel not deterministic due to full re-render (keyboard usability polish).
-
-### 4.2 Human test approval
-- **Status:** APPROVED (human checkpoint completed)
-- **Original test recommendation (test decision):** **PASSED**
-
-#### Preserved test limitations / pending manual checks
-From `docs/ai-sdlc/CS-1/testing/test-execution-report.md`:
-- Browser UI testing: **NOT_EXECUTED** (no browser automation/runtime).
-- **AC-004 persistence after refresh:** **PENDING_MANUAL** (static evidence only).
-- Focus behavior after save/cancel and toast UX: **PENDING_MANUAL**.
+### 4.2 Testing
+- **Human approval status:** APPROVED
+- **Original test recommendation:** PASSED
+- **Preserved testing limitations / pending manual checks:**
+  - No browser UI automation executed.
+  - **AC-004 persistence after refresh** remains **PENDING_MANUAL** (code paths verified, not an actual reload).
+  - Focus behavior after Save/Cancel and toast UX remain **PENDING_MANUAL** in a real browser.
 
 ## 5. Build and validation results
-### 5.1 Build script
-- **Build script discovered:** None (`NO_PACKAGE_JSON` found).  
-- **Build executed:** Not applicable.
+### 5.1 Build
+- **Build script:** Not found (no `package.json`).
+- **Build status:** NO_BUILD_SCRIPT (build not applicable).
 
 ### 5.2 Application entry point and references
-Verified:
-- Application entry point: `index.html`
+- **Entry point:** `index.html`
 - `index.html` references:
-  - `<link rel="stylesheet" href="styles.css" />` ✅
-  - `<script src="app.js" defer></script>` ✅
-- Files present at repository root: `index.html`, `app.js`, `styles.css` ✅
+  - `styles.css` via `<link rel="stylesheet" href="styles.css"/>` (file present)
+  - `app.js` via `<script src="app.js" defer></script>` (file present)
 
-### 5.3 JavaScript validation
-Commands executed:
-- `node --check app.js` ✅ (exit code 0)
-- `node --check docs\\ai-sdlc\\CS-1\\testing\\task-editing.check.js` ✅ (exit code 0)
+### 5.3 Node syntax validation
+- `node --check app.js` => PASS
+- `node --check docs\\ai-sdlc\\CS-1\\testing\\task-editing.check.js` => PASS
 
-### 5.4 Targeted feature validation script
-- `node docs\\ai-sdlc\\CS-1\\testing\\task-editing.check.js` => **PASS** (static + sandbox execution)
+### 5.4 Feature validation script
+- `node docs\\ai-sdlc\\CS-1\\testing\\task-editing.check.js` => PASS
 
-## 6. Pending manual checks
-The following should be manually verified in a real browser before production deployment:
-1. **AC-004:** After editing a task, refresh/reopen page and confirm edited text persists from localStorage.
-2. UX: Focus placement after Save/Cancel in edit mode; keyboard-only flow.
-3. UX: Toast content and timing for validation errors (empty / >120 chars).
-4. Edge cases: Editing while toggling completion; editing then deleting; filter transitions while editing.
-
-## 7. Release prerequisites
+## 6. Release prerequisites
 - Human code review approval: **APPROVED** ✅
 - Human test approval: **APPROVED** ✅
-- Evidence integrity: implementation unchanged since reviewed commit ✅
-- JS syntax validation: PASS ✅
-- No deployment to hosting performed (documentation-only stage) ✅
+- No unreviewed implementation-source changes since reviewed commit: ✅ (documentation-only changes since the reviewed implementation commit)
 
-## 8. Limitations and risks
-- **No automated end-to-end browser testing executed** in this environment.
-- **Persistence after reload is not proven by runtime evidence** (AC-004 remains PENDING_MANUAL).
-- **Traceability risk (LOW):** development-report commit metadata may not match branch history.
-- **A11y/usability polish (INFO):** focus restoration after save/cancel may be inconsistent.
+## 7. Working tree and publication readiness
+### 7.1 Working tree status
+`git status --short --untracked-files=all` shows staged adds (documentation/testing artifacts only):
+- `A  docs/ai-sdlc/CS-1/deployment/deployment-report.md`
+- `A  docs/ai-sdlc/CS-1/testing/task-editing.check.js`
+- `A  docs/ai-sdlc/CS-1/testing/test-execution-report.md`
+- `A  docs/ai-sdlc/CS-1/testing/test-plan.md`
 
-## 9. Rollback considerations
-If issues are found after merging/deploying, rollback options include:
-- Revert the merge commit or the implementation commits (`0162b34`, `f2e4181`, `3537362`) on `main` once merged.
-- Because state is stored in localStorage, rolling back UI code may cause users to see older behavior but stored tasks remain; validate backward compatibility for localStorage schema (appears unchanged: tasks remain `{id, text, completed}` plus order).
+### 7.2 Publication artifact set (exactly five allowed files)
+This workflow publishes ONLY:
+1. `docs/ai-sdlc/CS-1/review/code-review-report.md`
+2. `docs/ai-sdlc/CS-1/testing/test-plan.md`
+3. `docs/ai-sdlc/CS-1/testing/test-execution-report.md`
+4. `docs/ai-sdlc/CS-1/testing/task-editing.check.js`
+5. `docs/ai-sdlc/CS-1/deployment/deployment-report.md`
 
-## 10. Release recommendation
-**Recommendation:** READY FOR PR REVIEW (not merged).  
-Rationale:
-- Human approvals for review and testing are in place.
-- Implementation files are unchanged since the reviewed commit.
-- Static validation and targeted feature check script pass.
-- Remaining items are documented as **PENDING_MANUAL** / LOW / INFO and do not block this documentation and PR stage.
+**Important staging clarification:**
+- `docs/ai-sdlc/CS-1/review/code-review-report.md` is already **tracked and committed** in `HEAD` and has **no staged/unstaged changes**:
+  - `git ls-files --stage -- docs/ai-sdlc/CS-1/review/code-review-report.md` => tracked
+  - `git diff -- docs/ai-sdlc/CS-1/review/code-review-report.md` => no differences
+  - `git diff --cached -- docs/ai-sdlc/CS-1/review/code-review-report.md` => no differences
+  - `git check-ignore -v ...` => NOT_IGNORED
+
+Therefore, it will be treated as **already published** (no redundant commit solely to re-stage an unchanged file).
+
+## 8. Pending manual checks
+- Verify persistence after browser refresh (AC-004).
+- Verify keyboard focus behavior after Save/Cancel in a real browser.
+- Verify toast UX/messages for invalid edits in a real browser.
+- Edge cases to sanity-check manually:
+  - Toggle completion while editing
+  - Delete while editing
+  - Change filter while editing
+
+## 9. Limitations and risks
+- No end-to-end/browser automation executed; true UI behavior remains partially unverified.
+- AC-004 is pending manual confirmation.
+- Traceability risk remains (LOW finding in development report metadata).
+- Potential a11y/usability improvement remains (INFO finding: deterministic focus restoration).
+
+## 10. Rollback considerations
+- Rollback is performed by reverting the documentation-only release commit on `feature/CS-1-edit-existing-tasks` or closing the PR without merging.
+- If merged to `main` later and rollback is needed, revert the merge commit or revert the implementation commits introducing task editing.
+
+## 11. Release recommendation
+**RECOMMENDATION:** Ready to create a PR for human merge review.
+
+Conditions:
+- Proceed acknowledging the pending manual checks (especially AC-004) and the low-severity documentation traceability note.
+- No deployment is performed as part of this stage.
